@@ -1,0 +1,47 @@
+{
+    "name": "Omeprazol",
+    "description": "This is a medication made by zol",
+    "sections": [
+        {
+            "name": "What is it",
+            "description": "Just a simple question",
+            "order": 1,
+            "questions": [
+                {
+                    "question_text": "Why is it",
+                    "order": 1,
+                    "related_medication_ids": [],
+                    "criteria": [
+                        {
+                            "name": "Names and things",
+                            "description": "What is nice and good",
+                            "order": 1,
+                            "answers": [
+                                {
+                                    "answer_text": "It is a nice medication",
+                                    "region_ids": [
+                                        1
+                                    ],
+                                    "screen_type_ids": [
+                                        1
+                                    ],
+                                    "order": null
+                                },
+                                {
+                                    "answer_text": "In the land of the blind, the one eyed man is king",
+                                    "region_ids": [
+                                        1
+                                    ],
+                                    "screen_type_ids": [
+                                        1
+                                    ],
+                                    "order": 2
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

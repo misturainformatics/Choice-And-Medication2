@@ -1,0 +1,48 @@
+{
+  "name": "Diazepam",
+  "description": "This is a nice medication that does nice things for the people",
+  "sections": [
+    {
+      "name": "What is it",
+      "description": "",
+      "order": 1,
+      "questions": [
+        {
+          "question_text": "What is it used for?",
+          "order": 1,
+          "related_medication_ids": [],
+          "criteria": [
+            {
+              "name": "Brand Names",
+              "description": "",
+              "order": 1,
+              "answers": [
+                {
+                  "answer_text": "Clozapine (also called Clozaril®, Denzapine® and Zaponex®) is used to treat schizophrenia when symptoms have not improved after fully trying at least 2 other antipsychotics, or who have psychosis in Parkinson’s Disease. ",
+                  "region_ids": [
+                    1
+                  ],
+                  "screen_type_ids": [
+                    1,
+                    2
+                  ],
+                  "order": 1
+                },
+                {
+                  "answer_text": "Clozapine (also called Clozaril®, Clopine® and Clozitor®) is used to treat schizophrenia when symptoms have not improved after fully trying at least 2 other antipsychotics, or who have psychosis in Parkinson’s Disease.",
+                  "region_ids": [
+                    2
+                  ],
+                  "screen_type_ids": [
+                    1
+                  ],
+                  "order": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
