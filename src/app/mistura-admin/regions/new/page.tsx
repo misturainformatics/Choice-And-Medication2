@@ -1,24 +1,21 @@
-'use client'
+"use client";
 
-import { Button } from '@/components/ui/button'
-import { useRouter } from 'next/navigation'
-import { RegionForm } from '../components/region-form'
+import { useRouter } from "next/navigation";
+import { RegionForm } from "../components/region-form";
+import AdminPageMenu from "../../components/admin-page-menu";
 
 export default function NewRegionPage() {
-  const router = useRouter()
+  const router = useRouter();
 
   return (
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Add New Region</h1>
-        <Button variant="outline" onClick={() => router.push('/mistura-admin/regions')}>
-          Back to Regions
-        </Button>
-      </div>
-      
-      <div className="max-w-md">
-        <RegionForm onSubmitSuccess={() => router.push('/mistura-admin/regions')} />
+    <div className="">
+      <AdminPageMenu title="Add New Region" subtitle="Manage region" />
+
+      <div className="container mx-auto">
+        <RegionForm
+          onSubmitSuccess={() => router.push("/mistura-admin/regions")}
+        />
       </div>
     </div>
-  )
+  );
 }

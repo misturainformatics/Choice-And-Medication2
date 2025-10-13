@@ -1,6 +1,7 @@
 import { apiClient } from '@/lib/api-client';
 import { ConditionForm } from '../components/condition-form';
 import { ConditionFormData } from '../types';
+import AdminPageMenu from '../../components/admin-page-menu';
 
 async function getConditions() {
   return await apiClient.get('conditions')
@@ -83,12 +84,10 @@ export default async function NewConditionPage() {
 
   return (
     <div className="">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Create New Condition</h1>
-          <p className="text-muted-foreground">Manage your condition content with regions and screen types</p>
-        </div>
-      </div>
+      <AdminPageMenu
+          subtitle="Manage Conditions"
+          title="Create New Condition"
+        />
 
       <ConditionForm
         regions={regions}

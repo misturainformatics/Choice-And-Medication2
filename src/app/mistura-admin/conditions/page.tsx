@@ -2,6 +2,7 @@ import { apiClient } from '@/lib/api-client'
 import React from 'react'
 import ConditionList from './components/condition-list'
 import { revalidatePath } from 'next/cache'
+import AdminPageMenu from '../components/admin-page-menu'
 
 // Add export const dynamic to force dynamic rendering
 export const dynamic = 'force-dynamic'
@@ -26,6 +27,12 @@ const ConditionsPage = async () => {
   
   return (
     <div>
+      <AdminPageMenu
+          subtitle="Manage Conditions"
+          title="Conditions"
+          actionHref="/mistura-admin/conditions/new"
+          actionLabel="Add New"
+        />
       <ConditionList conditions={conditions} onDelete={handleDelete} />
     </div>
   )

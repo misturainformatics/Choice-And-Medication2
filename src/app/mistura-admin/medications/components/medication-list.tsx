@@ -45,12 +45,7 @@ const MedicationList = ({ medications, onDelete, pagination, onPageChange, loadi
 
   return (
     <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Medications</h1>
-        <Button onClick={() => router.push('/mistura-admin/medications/new')}>
-          Add Medication
-        </Button>
-      </div>
+      
 
       {error && (
         <div className="bg-red-50 text-red-700 p-4 rounded-md mb-6 border border-red-200">

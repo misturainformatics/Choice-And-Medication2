@@ -1,10 +1,16 @@
 import Link from 'next/link'
 import React from 'react'
+import AdminPageMenu from '../components/admin-page-menu'
 
 const SideEffectDashboard = () => {
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
-      <h1 className="text-2xl font-bold mb-6">Side-Effects Management Hub</h1>
+    <div className=" bg-gray-50 min-h-screen">
+      <AdminPageMenu
+          subtitle="Manage Side Effects"
+          title="Side Effect Hub"
+          actionHref="/mistura-admin/side-effects/new"
+          actionLabel="Add New"
+        />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Card: Side-Effect List */}

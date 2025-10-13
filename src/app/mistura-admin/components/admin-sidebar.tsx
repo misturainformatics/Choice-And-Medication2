@@ -90,8 +90,7 @@ const items = [
     url: "/mistura-admin/administrators",
     icon: Users,
   },
-  { title: "Media", url: "/mistura-admin/media", icon: ImageIcon },
-  { title: "Settings", url: "#", icon: Settings },
+  { title: "Settings", url: "/mistura-admin/settings", icon: Settings },
 ];
 
 export function AdminSidebar() {
@@ -113,8 +112,8 @@ export function AdminSidebar() {
         </SidebarGroupLabel>
         <SidebarGroupContent>
           <SidebarMenu className="space-y-1">
-            {items.map((item) => (
-              <SidebarMenuItem key={item.title}>
+            {items.map((item, idx) => (
+              <SidebarMenuItem key={`${item.url}-${idx}`}>
                 <SidebarMenuButton
                   asChild
                   className="group relative overflow-hidden transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"

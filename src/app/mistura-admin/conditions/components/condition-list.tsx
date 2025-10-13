@@ -23,12 +23,7 @@ const ConditionList = ({ conditions, onDelete }: ConditionListProps) => {
 
   return (
     <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Conditions</h1>
-        <Button onClick={() => router.push('/mistura-admin/conditions/new')}>
-          Add Condition
-        </Button>
-      </div>
+      
 
       <div className="border-4 border-gray-300  rounded-xs">
         <Table>

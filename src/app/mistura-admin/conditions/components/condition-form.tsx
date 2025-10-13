@@ -707,11 +707,11 @@ export function ConditionForm({
   return (
     <div className="">
       <Card className="border-none">
-        <CardHeader>
+        {/* <CardHeader>
           <CardTitle className="text-2xl font-bold">
             {editing ? "Edit Condition" : "Create New Condition"}
           </CardTitle>
-        </CardHeader>
+        </CardHeader> */}
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Basic Condition Information */}

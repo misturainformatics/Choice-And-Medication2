@@ -22,12 +22,7 @@ const ScreenTypeList = ({screenTypes, handleDelete}: ScreenTypeListProps) => {
   return (
     <div>
       <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Screen Types</h1>
-        <Button onClick={() => router.push('/mistura-admin/screen-types/new')}>
-          Add Screen Type
-        </Button>
-      </div>
+      
 
       {error && (
         <div className="bg-destructive/10 border border-destructive/20 text-destructive p-3 rounded-md mb-4">

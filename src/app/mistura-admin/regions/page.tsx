@@ -3,6 +3,7 @@ import { apiClient } from '@/lib/api-client'
 //import { Region } from './types'
 
 import RegionList from './components/region-list'
+import AdminPageMenu from '../components/admin-page-menu'
 
 // Add export const dynamic to force dynamic rendering
 export const dynamic = 'force-dynamic'
@@ -47,6 +48,14 @@ export default async function RegionsPage() {
   } */
 
   return (
-    <RegionList regions={regions} onDelete={handleDelete} />
+    <div className="">
+      <AdminPageMenu
+        title="Manage Regions"
+        subtitle="Regions"
+        actionHref="/mistura-admin/regions/new"
+        actionLabel="Add New"
+      />
+      <RegionList regions={regions} onDelete={handleDelete} />
+    </div>
   )
-}
+}     

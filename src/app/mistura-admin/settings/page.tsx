@@ -1,8 +1,14 @@
 import React from 'react'
+import AdminPageMenu from '../components/admin-page-menu'
 
 const SettingsPage = () => {
   return (
-    <div>SettingsPage</div>
+    <div>
+      <AdminPageMenu
+          subtitle="Manage Settings"
+          title="Settings"
+        />
+    </div>
   )
 }
 

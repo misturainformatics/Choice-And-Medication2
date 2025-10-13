@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { revalidatePath } from 'next/cache'
+import AdminPageMenu from '../../components/admin-page-menu'
 
 // Force dynamic rendering for this page
 export const dynamic = 'force-dynamic'
@@ -39,16 +40,11 @@ const AdministratorItem = async ({ params }: { params: Promise<{ id: string }> }
   }
 
   return (
-    <div className="container mx-auto p-6">
-      <div className="flex items-center mb-6">
-        <Link 
-          href="/mistura-admin/administrators"
-          className="flex items-center text-muted-foreground hover:text-foreground mr-4"
-        >
-          <ArrowLeftCircle className="mr-2" size={20} />
-          Back to Administrators
-        </Link>
-      </div>
+    <div className="">
+      <AdminPageMenu
+          subtitle="Manage Administrators"
+          title="Administrator Details"
+        />
 
       <Card className="mb-6">
         <CardHeader>

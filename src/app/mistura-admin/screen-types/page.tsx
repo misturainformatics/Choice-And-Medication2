@@ -1,5 +1,6 @@
 import { apiClient } from "@/lib/api-client"
 import ScreenTypeList from "./components/screen-type-list"
+import AdminPageMenu from "../components/admin-page-menu"
 
 // Add export const dynamic to force dynamic rendering
 export const dynamic = 'force-dynamic'
@@ -34,7 +35,8 @@ export default async function ScreenTypesPage() {
 
   
   return (
-    <div className="">
+    <div className="container mx-auto px-4">
+      <AdminPageMenu title="Manage screen types" subtitle="Screen Types" actionHref="/mistura-admin/screen-types/new" actionLabel="Add New" />
       <ScreenTypeList screenTypes={response} handleDelete={handleDelete} />
     </div>
   )

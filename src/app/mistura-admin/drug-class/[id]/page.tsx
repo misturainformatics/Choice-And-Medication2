@@ -6,6 +6,7 @@ import { apiClient } from "@/lib/api-client";
 import Link from "next/link";
 import React from "react";
 import { ArrowLeft, Pill, MessageSquare, Calendar } from "lucide-react";
+import AdminPageMenu from "../../components/admin-page-menu";
 
 const DrugClassItem = async ({
   params,
@@ -18,8 +19,14 @@ const DrugClassItem = async ({
   
   return (
     <div className="p-6">
+      <AdminPageMenu
+          subtitle="Manage Drug Class"
+          title={drugClass.name}
+          actionHref="/mistura-admin/medications/new"
+          actionLabel="Add New"
+        />
       {/* Header Section */}
-      <div className="flex items-center justify-between mb-6">
+      {/* <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
           <Button variant="outline" size="sm" asChild>
             <Link href="/mistura-admin/drug-class">
@@ -28,12 +35,12 @@ const DrugClassItem = async ({
             </Link>
           </Button>
           <div>
-            <h1 className="text-2xl font-bold">{drugClass.name}</h1>
+            <h1 className="text-2xl font-bold"></h1>
             <p className="text-muted-foreground">Drug Class Details</p>
           </div>
         </div>
         <Badge variant="default">Active</Badge>
-      </div>
+      </div> */}
 
       {/* Main Content */}
       <div className="grid gap-6">

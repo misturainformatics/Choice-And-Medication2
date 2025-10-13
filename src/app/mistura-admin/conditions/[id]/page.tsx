@@ -1,6 +1,7 @@
 import { apiClient } from '@/lib/api-client'
 import { ConditionForm } from '../components/condition-form'
 import { Condition, ConditionFormData } from '../types'
+import AdminPageMenu from '../../components/admin-page-menu';
 
 interface ConditionEditPageProps {
   params: Promise<{ id: string }>
@@ -23,7 +24,6 @@ export default async function ConditionEditPage({ params }: ConditionEditPagePro
 
   const handleSave = async (formData: ConditionFormData) => {
     "use server"
-    console.log("🚀 ~ handleSave ~ formData:", formData)
     try {
       // Ensure the ID is included from the URL parameter
       const dataToSave = {
@@ -44,6 +44,10 @@ export default async function ConditionEditPage({ params }: ConditionEditPagePro
 
   return (
     <div className="container mx-auto p-6">
+      <AdminPageMenu
+          subtitle="Manage Conditions"
+          title="Edit Condition"
+        />
       <ConditionForm
         condition={condition}
         regions={regions}

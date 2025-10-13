@@ -21,12 +21,12 @@ const RegionList = ({
 
   return (
     <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-6">
+      {/* <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">Regions</h1>
         <Button onClick={() => router.push("/mistura-admin/regions/new")}>
           Add Region
         </Button>
-      </div>
+      </div> */}
 
       {error && (
         <div className="bg-destructive/10 border border-destructive/20 text-destructive p-3 rounded-md mb-4">

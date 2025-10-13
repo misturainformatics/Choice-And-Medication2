@@ -24,12 +24,6 @@ const DrugClassList = ({ drugClasses, onDelete }: DrugClassListProps) => {
 
   return (
     <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Drug Classes</h1>
-        <Button onClick={() => router.push('/mistura-admin/drug-class/new')}>
-          Add Drug Class
-        </Button>
-      </div>
 
       <div className="border rounded-md">
         <Table>

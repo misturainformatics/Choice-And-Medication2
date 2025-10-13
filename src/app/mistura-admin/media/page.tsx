@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
-import Link from "next/link"
+import AdminPageMenu from "../components/admin-page-menu"
 import { apiClient } from "@/lib/api-client"
 
 interface MediaItem {
@@ -49,34 +49,13 @@ export default function MediaListPage() {
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-end justify-between border-b pb-4">
-        <div>
-          <p className="text-sm text-muted-foreground">Media Library</p>
-          <h1 className="text-3xl font-bold tracking-tight">Manage Media</h1>
-        </div>
-        <Link
-          href="/mistura-admin/media/new"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="inline-block"
-          >
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-          <span>Add New</span>
-        </Link>
-      </div>
+    <div className="container mx-auto px-6 space-y-6">
+      <AdminPageMenu
+        title="Manage Media"
+        subtitle="Media Library"
+        actionHref="/mistura-admin/media/new"
+        actionLabel="Add New"
+      />
 
       {loading && <p>Loading...</p>}
       {error && <p className="text-red-600">{error}</p>}

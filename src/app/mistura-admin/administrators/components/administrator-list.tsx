@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Administrator } from '../types'
+import AdminPageMenu from '../../components/admin-page-menu'
 
 interface AdministratorListProps {
   administrators: Administrator[]
@@ -36,13 +37,19 @@ const AdministratorList = ({ administrators, onDelete }: AdministratorListProps)
   }
 
   return (
-    <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-6">
+    <div className="">
+      <AdminPageMenu
+          subtitle="Manage Administrators"
+          title="Administrators"
+          actionHref="/mistura-admin/administrators/new"
+          actionLabel="Add New"
+        />
+      {/* <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">Administrators</h1>
         <Button onClick={() => router.push('/mistura-admin/administrators/new')}>
           Add Administrator
         </Button>
-      </div>
+      </div> */}
 
       <div className="border rounded-md">
         <Table>

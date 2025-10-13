@@ -2,6 +2,7 @@ import { apiClient } from "@/lib/api-client";
 import React from "react";
 import { DrugClassQAList } from "../../components/drug-class-qa-list";
 import Link from "next/link";
+import AdminPageMenu from "@/app/mistura-admin/components/admin-page-menu";
 
 const DrugClassQA = async ({ params }: { params: Promise<{ id: number }> }) => {
   //get the qa for this id
@@ -23,12 +24,17 @@ const DrugClassQA = async ({ params }: { params: Promise<{ id: number }> }) => {
 
   return (
     <div>
-      <Link 
+      {/* <Link 
         href={`/mistura-admin/drug-class/${(await params).id}`}
         className="mb-4 px-4 py-2 bg-gray-200 rounded hover:bg-gray-300"
       >
         ← Back
-      </Link>
+      </Link> */}
+      <AdminPageMenu
+          subtitle="Manage Drug Class"
+          title="Questions & Answers"
+          
+        />
       <DrugClassQAList
         qas={data.qas}
         drugClassId={(await params).id}

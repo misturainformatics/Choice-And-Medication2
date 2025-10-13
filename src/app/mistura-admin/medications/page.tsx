@@ -1,68 +1,84 @@
 // Make this a client component
-"use client"
+"use client";
 
-import React, { useState, useEffect } from 'react'
-import { apiClient } from '@/lib/api-client'
-import MedicationList from './components/medication-list'
-import { PaginatedResponse, Medication } from './types'
+import React, { useState, useEffect } from "react";
+import { apiClient } from "@/lib/api-client";
+import MedicationList from "./components/medication-list";
+import { PaginatedResponse, Medication } from "./types";
+import AdminPageMenu from "../components/admin-page-menu";
 
 const MedicationsPage = () => {
-  const [page, setPage] = useState(1)
-  const [searchQuery, setSearchQuery] = useState('')
-  const [pagination, setPagination] = useState<PaginatedResponse<Medication> | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [page, setPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [pagination, setPagination] =
+    useState<PaginatedResponse<Medication> | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const fetchMedications = async (pageNumber: number, search: string = '') => {
+  const fetchMedications = async (pageNumber: number, search: string = "") => {
     try {
-      setLoading(true)
-      setError(null)
-      let url = `medications?page=${pageNumber}&per_page=10`
+      setLoading(true);
+      setError(null);
+      let url = `medications?page=${pageNumber}&per_page=10`;
       if (search) {
-        url += `&search=${encodeURIComponent(search)}`
+        url += `&search=${encodeURIComponent(search)}`;
       }
-      const response = await apiClient.get(url)
-      setPagination(response)
+      const response = await apiClient.get(url);
+      setPagination(response);
     } catch (err) {
-      console.error('Error fetching medications:', err)
-      setError(err instanceof Error ? err.message : 'An error occurred while fetching medications')
+      console.error("Error fetching medications:", err);
+      setError(
+        err instanceof Error
+          ? err.message
+          : "An error occurred while fetching medications"
+      );
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   useEffect(() => {
     // Reset to page 1 when search query changes
-    setPage(1)
-  }, [searchQuery])
+    setPage(1);
+  }, [searchQuery]);
 
   useEffect(() => {
-    fetchMedications(page, searchQuery)
-  }, [page, searchQuery])
+    fetchMedications(page, searchQuery);
+  }, [page, searchQuery]);
 
   const handleDelete = async (id: number) => {
-    if (!confirm('Are you sure you want to delete this medication?')) {
-      return
+    if (!confirm("Are you sure you want to delete this medication?")) {
+      return;
     }
 
     try {
-      await apiClient.delete(`medications/${id}`)
+      await apiClient.delete(`medications/${id}`);
       // Refetch medications after deletion
-      fetchMedications(page, searchQuery)
+      fetchMedications(page, searchQuery);
     } catch (err) {
-      console.error('Error deleting medication:', err)
-      alert(err instanceof Error ? err.message : 'An error occurred while deleting the medication')
+      console.error("Error deleting medication:", err);
+      alert(
+        err instanceof Error
+          ? err.message
+          : "An error occurred while deleting the medication"
+      );
     }
-  }
+  };
 
   const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
     // Search is already triggered by the useEffect when searchQuery changes
-  }
+  };
 
   return (
     <>
-      <div className="container mx-auto p-6">
+      <div className="">
+        <AdminPageMenu
+          subtitle="Manage Medications"
+          title="Medications"
+          actionHref="/mistura-admin/medications/new"
+          actionLabel="Add New"
+        />
         <form onSubmit={handleSearch} className="mb-6">
           <div className="relative">
             <input
@@ -80,8 +96,8 @@ const MedicationsPage = () => {
             </button>
           </div>
         </form>
-        
-        <MedicationList 
+
+        <MedicationList
           medications={pagination?.data || []}
           onDelete={handleDelete}
           pagination={pagination}
@@ -91,7 +107,7 @@ const MedicationsPage = () => {
         />
       </div>
     </>
-  )
-}
+  );
+};
 
-export default MedicationsPage
+export default MedicationsPage;

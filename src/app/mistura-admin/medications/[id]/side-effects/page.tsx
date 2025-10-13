@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { MultiSelect } from '@/components/ui/multi-select';
 
 // Define all necessary types directly in the file
 interface SideEffect {
@@ -34,12 +35,11 @@ interface MedicationSideEffect {
   side_effect_id: number;
   frequency_id: number;
   severity_id: number;
-  side_effect_action_id: number;
   notes?: string;
   side_effect?: SideEffect;
   frequency?: Frequency;
   severity?: Severity;
-  side_effect_action?: SideEffectAction;
+  side_effect_actions?: SideEffectAction[];
 }
 
 // Create a simple API client that uses fetch directly
@@ -157,7 +157,7 @@ const MedicationSideEffects = () => {
   const [selectedSideEffectId, setSelectedSideEffectId] = useState<number | null>(null);
   const [selectedFrequencyId, setSelectedFrequencyId] = useState<number | null>(null);
   const [selectedSeverityId, setSelectedSeverityId] = useState<number | null>(null);
-  const [selectedActionId, setSelectedActionId] = useState<number | null>(null);
+  const [selectedActionIds, setSelectedActionIds] = useState<number[]>([]);
   const [notes, setNotes] = useState<string>('');
   const [showAddPanel, setShowAddPanel] = useState(false);
 
@@ -188,13 +188,13 @@ const MedicationSideEffects = () => {
         
         // Fetch all options in parallel
         const [sideEffectsResponse, frequenciesResponse, severitiesResponse, actionsResponse] = await Promise.all([
-          simpleApiClient.get('side-effects'),
+          simpleApiClient.get('side-effects?all=true'),
           simpleApiClient.get('frequencies'),
           simpleApiClient.get('severities'),
           simpleApiClient.get('side-effect-actions')
         ]);
 
-        setSideEffects(sideEffectsResponse.data || []);
+        setSideEffects(sideEffectsResponse || []);
         setFrequencies(frequenciesResponse || []);
         setSeverities(severitiesResponse || []);
         setSideEffectActions(actionsResponse.data || []);
@@ -223,7 +223,7 @@ const MedicationSideEffects = () => {
 
   // Add new side effect
   const handleAddSideEffect = async () => {
-    if (!selectedSideEffectId || !selectedFrequencyId || !selectedSeverityId || !selectedActionId) {
+    if (!selectedSideEffectId || !selectedFrequencyId || !selectedSeverityId || selectedActionIds.length === 0) {
       alert('Please select all required fields');
       return;
     }
@@ -233,7 +233,7 @@ const MedicationSideEffects = () => {
         side_effect_id: selectedSideEffectId,
         frequency_id: selectedFrequencyId,
         severity_id: selectedSeverityId,
-        side_effect_action_id: selectedActionId,
+        side_effect_action_ids: selectedActionIds,
         medication_id: medicationId,
         notes
       };
@@ -248,7 +248,7 @@ const MedicationSideEffects = () => {
       createdSideEffect.side_effect = sideEffects.find(se => se.id === selectedSideEffectId);
       createdSideEffect.frequency = frequencies.find(f => f.id === selectedFrequencyId);
       createdSideEffect.severity = severities.find(s => s.id === selectedSeverityId);
-      createdSideEffect.side_effect_action = sideEffectActions.find(a => a.id === selectedActionId);
+      createdSideEffect.side_effect_actions = sideEffectActions.filter(a => selectedActionIds.includes(a.id));
       
       setAssignedSideEffects(prev => [...prev, createdSideEffect]);
       
@@ -266,7 +266,7 @@ const MedicationSideEffects = () => {
     setSelectedSideEffectId(null);
     setSelectedFrequencyId(null);
     setSelectedSeverityId(null);
-    setSelectedActionId(null);
+    setSelectedActionIds([]);
     setNotes('');
   };
 
@@ -473,12 +473,17 @@ const MedicationSideEffects = () => {
                     </div>
                     
                     <div style={{ display: 'flex', alignItems: 'center' }}>
-                      <span style={styles.tagLabel}>Action:</span>
-                      <Tag
-                        label={item.side_effect_action?.text || 'Unknown'}
-                        size="small"
-                        color="info"
-                      />
+                      <span style={styles.tagLabel}>Actions:</span>
+                      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                        {(item.side_effect_actions || []).map((action) => (
+                          <Tag
+                            key={action.id}
+                            label={action.text}
+                            size="small"
+                            color="info"
+                          />
+                        ))}
+                      </div>
                     </div>
                   </div>
                   
@@ -568,20 +573,15 @@ const MedicationSideEffects = () => {
                 
                 <div style={styles.formGroup}>
                   <label style={styles.formLabel}>
-                    Action *
+                    Actions *
                   </label>
-                  <select
-                    style={styles.input}
-                    value={selectedActionId || ''}
-                    onChange={(e) => setSelectedActionId(parseInt(e.target.value))}
-                  >
-                    <option value="">Select an action</option>
-                    {sideEffectActions.map(action => (
-                      <option key={action.id} value={action.id}>
-                        {action.text}
-                      </option>
-                    ))}
-                  </select>
+                  <MultiSelect
+                    options={sideEffectActions.map((action) => ({ label: action.text, value: String(action.id) }))}
+                    defaultValue={selectedActionIds.map(String)}
+                    onValueChange={(values) => setSelectedActionIds(values.map((v) => parseInt(v, 10)))}
+                    placeholder="Select actions"
+                    className="bg-white w-full"
+                  />
                 </div>
                 
                 <div style={styles.formGroup}>

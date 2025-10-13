@@ -51,7 +51,7 @@ export const DrugClassQAList: React.FC<DrugClassQAListProps> = ({
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h3 className="text-lg font-semibold">Questions & Answers</h3>
+        
         <Button
           onClick={() => setShowForm(true)}
           disabled={showForm || editingQA !== null}
